@@ -74,7 +74,7 @@ const organizationSchema = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${archivo.variable} ${plexMono.variable} bg-background`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`${archivo.variable} ${plexMono.variable} bg-background`}>
       <body className="min-h-dvh antialiased">
         <a
           href="#main"

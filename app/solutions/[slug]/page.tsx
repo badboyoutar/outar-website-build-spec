@@ -8,6 +8,8 @@ import { Section, SectionHeading } from '@/components/site/primitives'
 import { CtaSection } from '@/components/site/cta-section'
 import { JsonLd } from '@/components/site/json-ld'
 import { DemoByKey } from '@/components/demos/demo-by-key'
+import { ReconciliationArchitecture } from '@/components/site/reconciliation-architecture'
+import { ReconciliationDemo } from '@/components/demos/reconciliation-demo'
 
 export function generateStaticParams() {
   return solutions.map((s) => ({ slug: s.slug }))
@@ -104,12 +106,14 @@ export default async function SolutionPage({ params }: { params: Promise<{ slug:
             </li>
           ))}
         </ol>
-        {s.demo && (
-          <div className="mt-14">
-            <DemoByKey demo={s.demo} />
-          </div>
-        )}
+        {slug === 'reconciliation-intelligence' ? (
+          <div className="mt-14"><ReconciliationDemo /></div>
+        ) : s.demo ? (
+          <div className="mt-14"><DemoByKey demo={s.demo} /></div>
+        ) : null}
       </Section>
+
+      {slug === 'reconciliation-intelligence' && <ReconciliationArchitecture />}
 
       <Section labelledBy="requirements">
         <div className="grid gap-16 lg:grid-cols-2">

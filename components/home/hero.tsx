@@ -23,9 +23,9 @@ export function Hero() {
               and turn emerging AI capabilities into measurable business outcomes.
             </p>
             <div className="flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap lg:flex-col">
-              <ButtonLink href="/contact">Discuss an AI Project</ButtonLink>
-              <ButtonLink href="/ai-systems-engineering" variant="outline">
-                Explore Our Engineering
+              <ButtonLink href="/operational-assessment">Explore an Operational Opportunity</ButtonLink>
+              <ButtonLink href="/engineering-approach" variant="outline">
+                Examine Our Engineering Approach
               </ButtonLink>
             </div>
           </div>

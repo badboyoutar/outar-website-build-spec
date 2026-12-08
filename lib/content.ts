@@ -1,21 +1,45 @@
 export const capabilities = [
   {
     n: '01',
-    title: 'Agentic AI Systems',
-    body: 'Systems that reason, plan, interact with tools and execute defined business objectives.',
-    href: '/solutions/agentic-ai-development',
+    title: 'Reconciliation Intelligence',
+    body: 'Compare operational documents and datasets, find discrepancies and connect every finding to source evidence.',
+    href: '/solutions/reconciliation-intelligence',
   },
   {
     n: '02',
-    title: 'Intelligent Workflow Automation',
-    body: 'AI-powered workflows that process information, coordinate tasks and reduce repetitive human intervention.',
-    href: '/solutions/intelligent-workflow-automation',
+    title: 'Document Intelligence',
+    body: 'Extract, validate and structure information across invoices, contracts, specifications and technical documents.',
+    href: '/solutions/document-intelligence',
   },
   {
     n: '03',
-    title: 'AI Systems Integration',
-    body: 'Integrating intelligent systems into existing enterprise applications, databases and operational environments.',
+    title: 'Procurement Intelligence',
+    body: 'Review supplier quotations against technical requirements, policy and available historical purchase data.',
+    href: '/solutions/procurement-intelligence',
+  },
+  {
+    n: '04',
+    title: 'Intelligent Workflow Automation',
+    body: 'Coordinate AI-assisted information processing with deterministic routing, approvals and exception handling.',
+    href: '/solutions/intelligent-workflow-automation',
+  },
+  {
+    n: '05',
+    title: 'Agentic AI Development',
+    body: 'Build bounded agents with task-specific tools, permissions, verification and human approval controls.',
+    href: '/solutions/agentic-ai-development',
+  },
+  {
+    n: '06',
+    title: 'Enterprise AI Integration',
+    body: 'Connect intelligent systems to existing applications and operational environments with governance and observability.',
     href: '/solutions/enterprise-ai-integration',
+  },
+  {
+    n: '07',
+    title: 'Multi-Agent Systems',
+    body: 'Coordinate specialised, evaluated agents where bounded roles and reviewed handoffs suit the process.',
+    href: '/solutions/multi-agent-systems',
   },
 ] as const
 

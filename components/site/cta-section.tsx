@@ -21,10 +21,10 @@ export function CtaSection({
           <p className="max-w-xl text-pretty text-lg leading-relaxed text-primary-foreground/80">{body}</p>
         </div>
         <ButtonLink
-          href="/contact"
+          href="/operational-assessment"
           className="shrink-0 bg-primary-foreground text-foreground hover:bg-primary-foreground/85"
         >
-          Discuss an AI Project
+          Assess a Workflow
         </ButtonLink>
       </Container>
     </section>

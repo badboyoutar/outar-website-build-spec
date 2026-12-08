@@ -58,7 +58,18 @@ export function DemoFrame({
           </button>
         </div>
       </div>
-      <ol className="flex overflow-x-auto border-b border-border" aria-label="Pipeline stages">
+      <ol
+        className="flex overflow-x-auto border-b border-border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+        aria-label="Pipeline stages"
+        aria-describedby={`${code.toLowerCase()}-pipeline-scroll-hint`}
+        aria-keyshortcuts="ArrowLeft ArrowRight"
+        tabIndex={0}
+        onKeyDown={(event) => {
+          if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return
+          event.preventDefault()
+          event.currentTarget.scrollBy({ left: event.key === 'ArrowRight' ? 144 : -144 })
+        }}
+      >
         {stages.map((s, i) => {
           const state = activeStage > i ? 'done' : activeStage === i ? 'active' : 'pending'
           return (
@@ -86,6 +97,9 @@ export function DemoFrame({
           )
         })}
       </ol>
+      <p id={`${code.toLowerCase()}-pipeline-scroll-hint`} className="border-b border-border px-5 py-2 font-mono text-[10px] uppercase tracking-widest text-muted-foreground md:hidden">
+        Swipe or use arrow keys to view all stages
+      </p>
       <div aria-live="polite">{children}</div>
       <p className="border-t border-border px-5 py-3 font-mono text-[11px] leading-relaxed text-muted-foreground">
         This is a frontend simulation with scripted, fictitious data. It is not connected to a live AI model or any

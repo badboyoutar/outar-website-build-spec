@@ -17,6 +17,53 @@ export type Solution = {
 
 export const solutions: Solution[] = [
   {
+    slug: 'reconciliation-intelligence',
+    title: 'Reconciliation Intelligence',
+    short: 'Compare operational documents and datasets, surface discrepancies with source evidence, and route uncertain findings for human review.',
+    metaTitle: 'Reconciliation Intelligence for Business Documents',
+    metaDescription:
+      'Reconciliation intelligence compares BOQs, drawings, specifications, supplier quotations, invoices and purchase orders using traceable evidence, explicit rules and human review.',
+    problem: {
+      lead: 'High-value operational decisions depend on information spread across documents that were created for different purposes. Manual comparison is slow, inconsistent and difficult to audit.',
+      points: [
+        'Quantity, rate and term discrepancies discovered late in project or payment workflows.',
+        'Supplier quotations checked line by line against technical requirements.',
+        'Important exceptions recorded without a direct link to the source evidence.',
+        'Uncertain extraction treated as fact instead of being routed for review.',
+      ],
+    },
+    intervention:
+      'A reconciliation system extracts typed values, normalises entities and units, compares selected sources, applies client-defined validation rules and presents discrepancies with source references and confidence context. It prepares decisions for people; it does not assume authority to approve or execute consequential actions.',
+    operation: [
+      { step: 'Select source set', detail: 'Choose the documents and system records that define the expected values and relationships.' },
+      { step: 'Extract with evidence', detail: 'Capture fields and line items with page-level references and schema validation.' },
+      { step: 'Normalise', detail: 'Map naming, units and entities into an agreed comparison model.' },
+      { step: 'Compare and validate', detail: 'Run matching, deterministic rules and tolerance checks across sources.' },
+      { step: 'Review exceptions', detail: 'Route uncertain, missing or conflicting information to an authorised person.' },
+      { step: 'Record approved outcome', detail: 'Generate a structured report and preserve document versions, findings and review decisions.' },
+    ],
+    integration: [
+      'Representative BOQs, drawings, specifications, quotations, invoices, orders or certificates.',
+      'Client-approved rules, tolerances, reference data and source-of-truth priorities.',
+      'A named process owner and reviewer for uncertain or consequential findings.',
+      'Document storage and target reporting or system-of-record integration requirements.',
+    ],
+    reliability: [
+      'Field and match quality measured on representative labelled examples, including difficult cases.',
+      'Every material finding linked to a document version and source location.',
+      'Explicit confidence thresholds and a review queue for ambiguity or missing evidence.',
+      'Deterministic validations and regression tests for rules, schemas and format changes.',
+      'No claim of perfect accuracy; quality gates and human approval are agreed before deployment.',
+    ],
+    outcomes: [
+      'Time required to assemble and compare source documents.',
+      'Discrepancy detection and reviewer confirmation rates against labelled cases.',
+      'Exception age, rework and time-to-resolution.',
+      'Traceability of decisions and completeness of supporting evidence.',
+    ],
+    demo: 'document',
+  },
+  {
     slug: 'agentic-ai-development',
     title: 'Agentic AI Development',
     short: 'Systems that reason, plan, use tools and execute defined business objectives within controlled boundaries.',
