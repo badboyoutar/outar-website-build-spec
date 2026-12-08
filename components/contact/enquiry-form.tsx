@@ -85,7 +85,7 @@ export function EnquiryForm() {
           <input id={id('company')} name="company" autoComplete="organization" maxLength={160} required defaultValue={v.company} aria-invalid={!!e.company} aria-describedby={describe('company')} className={fieldClass} />
         </Field>
         <Field id={id('industry')} label="Industry" error={e.industry}>
-          <select id={id('industry')} name="industry" required defaultValue={v.industry ?? ''} aria-invalid={!!e.industry} aria-describedby={describe('industry')} className={cn(fieldClass, 'appearance-none')}>
+          <select key={v.industry ?? ''} id={id('industry')} name="industry" required defaultValue={v.industry ?? ''} aria-invalid={!!e.industry} aria-describedby={describe('industry')} className={cn(fieldClass, 'appearance-none')}>
             <option value="" disabled>
               Select an industry
             </option>
