@@ -7,6 +7,7 @@ import {
   LabSection,
   PrinciplesSection,
   ProblemSection,
+  ReconciliationSection,
 } from '@/components/home/sections'
 import { CtaSection } from '@/components/site/cta-section'
 
@@ -22,6 +23,7 @@ export default function HomePage() {
     <>
       <Hero />
       <ProblemSection />
+      <ReconciliationSection />
       <CapabilitiesSection />
       <IndustriesSection />
       <ApproachSection />

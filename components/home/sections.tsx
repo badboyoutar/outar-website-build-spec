@@ -38,6 +38,38 @@ export function ProblemSection() {
   )
 }
 
+export function ReconciliationSection() {
+  return (
+    <Section labelledBy="reconciliation-feature-heading">
+      <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
+        <div className="flex flex-col gap-7 lg:col-span-5">
+          <SectionHeading
+            id="reconciliation-feature-heading"
+            eyebrow="Market-entry capability · document-intensive operations"
+            title="Reconciliation intelligence for work where details matter."
+            lead="Compare BOQs, drawings, specifications, quotations, invoices and certificates—then trace each finding back to its source."
+          />
+          <ButtonLink href="/solutions/reconciliation-intelligence">Explore Reconciliation Intelligence</ButtonLink>
+        </div>
+        <div className="flex flex-col border-t border-border lg:col-span-6 lg:col-start-7">
+          {[
+            ['EXTRACT', 'Turn pages and tables into typed, reviewable fields.'],
+            ['COMPARE', 'Match values and obligations across selected sources.'],
+            ['VERIFY', 'Apply explicit rules and attach evidence to each discrepancy.'],
+            ['ESCALATE', 'Route ambiguity and consequential decisions to a person.'],
+          ].map(([label, detail]) => (
+            <div key={label} className="grid gap-2 border-b border-border py-5 sm:grid-cols-[1fr_2fr] sm:gap-6">
+              <span className="font-mono text-xs tracking-widest text-primary">{label}</span>
+              <p className="text-sm leading-relaxed text-muted-foreground">{detail}</p>
+            </div>
+          ))}
+          <p className="pt-5 font-mono text-[11px] uppercase tracking-widest text-muted-foreground">Concept demonstration · simulated data · no production processing</p>
+        </div>
+      </div>
+    </Section>
+  )
+}
+
 export function CapabilitiesSection() {
   return (
     <Section labelledBy="capabilities-heading">
@@ -45,7 +77,7 @@ export function CapabilitiesSection() {
         <SectionHeading
           id="capabilities-heading"
           eyebrow="Capabilities"
-          title="Three disciplines. One outcome: work that gets done."
+          title="AI engineering. Applied to the work that gets done."
         />
         <ButtonLink href="/solutions" variant="ghost">
           All solutions
@@ -84,7 +116,7 @@ export function IndustriesSection() {
       />
       <div className="mt-14 grid gap-px border border-border bg-border md:grid-cols-2">
         {industries.map((ind) => (
-          <article key={ind.slug} className="flex flex-col gap-5 bg-background p-6 md:p-10">
+          <article key={ind.slug} className={`flex flex-col gap-5 bg-background p-6 md:p-10 ${ind.slug === 'construction-engineering' ? 'md:col-span-2 lg:col-span-2' : ''}`}>
             <h3 className="text-xl font-semibold uppercase tracking-tight md:text-2xl">{ind.title}</h3>
             <p className="leading-relaxed text-muted-foreground">{ind.summary}</p>
             <ul className="flex flex-col gap-2 text-sm">

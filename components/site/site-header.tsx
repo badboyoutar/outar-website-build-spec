@@ -50,8 +50,8 @@ export function SiteHeader() {
           </ul>
         </nav>
         <div className="flex items-center gap-3">
-          <ButtonLink href="/contact" size="sm" className="hidden sm:inline-flex">
-            Discuss an AI Project
+          <ButtonLink href="/operational-assessment" size="sm" className="hidden sm:inline-flex">
+            Assess a Workflow
           </ButtonLink>
           <button
             type="button"
@@ -88,8 +88,8 @@ export function SiteHeader() {
             ))}
           </ul>
           <div className="p-5">
-            <ButtonLink href="/contact" className="w-full">
-              Discuss an AI Project
+            <ButtonLink href="/operational-assessment" className="w-full">
+              Assess a Workflow
             </ButtonLink>
           </div>
         </nav>

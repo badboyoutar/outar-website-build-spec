@@ -1,50 +1,86 @@
 'use server'
 
 import { industryOptions, scopeOptions } from './options'
+import { deliverEnquiry, type EnquiryPayload } from '@/lib/enquiry-delivery'
 
 export type EnquiryState = {
-  status: 'idle' | 'error' | 'success'
+  status: 'idle' | 'error' | 'unavailable' | 'success'
   message?: string
-  errors?: Partial<Record<'name' | 'email' | 'company' | 'industry' | 'challenge' | 'scope' | 'consent', string>>
+  errors?: Partial<Record<'name' | 'email' | 'company' | 'industry' | 'challenge' | 'scope' | 'additional' | 'consent', string>>
   values?: Record<string, string>
 }
 
-const freeMailDomains = ['gmail.com', 'yahoo.com', 'hotmail.com', 'outlook.com', 'icloud.com', 'aol.com', 'proton.me', 'protonmail.com']
-
-const clean = (v: FormDataEntryValue | null, max: number) => String(v ?? '').trim().slice(0, max)
+const readText = (formData: FormData, name: string) => {
+  const value = formData.get(name)
+  return typeof value === 'string' ? value.trim() : ''
+}
 
 export async function submitEnquiry(_prev: EnquiryState, formData: FormData): Promise<EnquiryState> {
-  if (clean(formData.get('website'), 200)) {
-    return { status: 'success' }
+  if (readText(formData, 'website')) {
+    return { status: 'error', message: 'The enquiry could not be accepted.' }
   }
 
-  const values = {
-    name: clean(formData.get('name'), 120),
-    email: clean(formData.get('email'), 200).toLowerCase(),
-    company: clean(formData.get('company'), 160),
-    industry: clean(formData.get('industry'), 80),
-    challenge: clean(formData.get('challenge'), 3000),
-    scope: clean(formData.get('scope'), 80),
-    additional: clean(formData.get('additional'), 3000),
+  const raw = {
+    name: readText(formData, 'name'),
+    email: readText(formData, 'email').toLowerCase(),
+    company: readText(formData, 'company'),
+    industry: readText(formData, 'industry'),
+    challenge: readText(formData, 'challenge'),
+    scope: readText(formData, 'scope'),
+    additional: readText(formData, 'additional'),
   }
-  const consent = formData.get('consent') === 'on'
+  const values = {
+    name: raw.name.slice(0, 120),
+    email: raw.email.slice(0, 254),
+    company: raw.company.slice(0, 160),
+    industry: raw.industry.slice(0, 80),
+    challenge: raw.challenge.slice(0, 3000),
+    scope: raw.scope.slice(0, 80),
+    additional: raw.additional.slice(0, 3000),
+    consent: formData.get('consent') === 'on' ? 'on' : '',
+  }
   const errors: EnquiryState['errors'] = {}
 
-  if (values.name.length < 2) errors.name = 'Please enter your full name.'
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(values.email)) errors.email = 'Please enter a valid email address.'
-  else if (freeMailDomains.includes(values.email.split('@')[1])) errors.email = 'Please use your business email address.'
-  if (values.company.length < 2) errors.company = 'Please enter your company name.'
-  if (!industryOptions.includes(values.industry as (typeof industryOptions)[number])) errors.industry = 'Please select an industry.'
-  if (values.challenge.length < 20) errors.challenge = 'Please describe the challenge in at least 20 characters.'
-  if (!scopeOptions.includes(values.scope as (typeof scopeOptions)[number])) errors.scope = 'Please select an estimated scope.'
-  if (!consent) errors.consent = 'Please confirm you have read the privacy notice.'
+  if (raw.name.length > 120) errors.name = 'Keep your name under 120 characters.'
+  else if (values.name.length < 2) errors.name = 'Please enter your full name.'
+  if (raw.email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(values.email)) errors.email = 'Please enter a valid email address.'
+  if (raw.company.length > 160) errors.company = 'Keep your company name under 160 characters.'
+  else if (values.company.length < 2) errors.company = 'Please enter your company name.'
+  if (raw.industry.length > 80 || !industryOptions.includes(values.industry as (typeof industryOptions)[number])) errors.industry = 'Please select an industry.'
+  if (raw.challenge.length > 3000) errors.challenge = 'Keep the challenge description under 3,000 characters.'
+  else if (values.challenge.length < 20) errors.challenge = 'Please describe the challenge in at least 20 characters.'
+  if (raw.scope.length > 80 || !scopeOptions.includes(values.scope as (typeof scopeOptions)[number])) errors.scope = 'Please select an estimated scope.'
+  if (raw.additional.length > 3000) errors.additional = 'Keep additional information under 3,000 characters.'
+  if (values.consent !== 'on') errors.consent = 'Please confirm you have read the privacy notice.'
 
   if (Object.keys(errors).length > 0) {
     return { status: 'error', message: 'Please correct the highlighted fields.', errors, values }
   }
 
-  // Delivery is intentionally not wired yet (no backend at this stage).
-  // Connect an email provider or CRM here to forward validated enquiries.
+  const payload: EnquiryPayload = {
+    name: values.name,
+    email: values.email,
+    company: values.company,
+    industry: values.industry,
+    challenge: values.challenge,
+    scope: values.scope,
+    additional: values.additional,
+  }
+  const result = await deliverEnquiry(null, payload)
 
-  return { status: 'success' }
+  if (result === 'sent') {
+    return { status: 'success', message: 'Your enquiry was delivered.', values }
+  }
+  if (result === 'failed') {
+    return {
+      status: 'error',
+      message: 'Delivery could not be confirmed. Do not resubmit until the delivery service has been checked; your entries remain below.',
+      values,
+    }
+  }
+  return {
+    status: 'unavailable',
+    message: 'Your enquiry has not been sent. Delivery is not configured, and no enquiry was stored. Your entries remain below.',
+    values,
+  }
 }

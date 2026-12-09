@@ -126,3 +126,34 @@
     animation: none;
   }
 }
+
+@layer components {
+  .resource-content h2 {
+    @apply mt-12 text-2xl font-semibold uppercase leading-tight tracking-tight text-foreground;
+  }
+
+  .resource-content h3 {
+    @apply mt-8 text-lg font-semibold text-foreground;
+  }
+
+  .resource-content p {
+    @apply my-5 text-base leading-relaxed text-muted-foreground;
+  }
+
+  .resource-content ul,
+  .resource-content ol {
+    @apply my-6 flex flex-col gap-3 pl-6 text-base leading-relaxed text-muted-foreground;
+  }
+
+  .resource-content ul {
+    @apply list-disc;
+  }
+
+  .resource-content ol {
+    @apply list-decimal;
+  }
+
+  .resource-content strong {
+    @apply font-semibold text-foreground;
+  }
+}

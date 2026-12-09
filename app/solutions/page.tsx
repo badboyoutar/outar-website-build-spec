@@ -7,7 +7,7 @@ import { Section } from '@/components/site/primitives'
 import { CtaSection } from '@/components/site/cta-section'
 
 const description =
-  'Enterprise AI automation solutions from OUTAR: agentic AI development, document intelligence, intelligent workflow automation, procurement intelligence, enterprise AI integration and multi-agent systems.'
+  'OUTAR engineering solutions for operational AI: reconciliation intelligence, document intelligence, procurement intelligence, workflow automation, agentic AI, enterprise integration and multi-agent systems.'
 
 export const metadata: Metadata = {
   title: 'Solutions — Enterprise AI Automation',
@@ -22,7 +22,7 @@ export default function SolutionsPage() {
       <PageHero
         crumbs={[{ label: 'Solutions', href: '/solutions' }]}
         eyebrow="Solutions"
-        title="Six systems. Each built for a specific kind of work."
+        title="Seven systems. Each built for a specific kind of work."
         lead="Every solution starts from a business process and its economics — not from a model. Choose the area closest to your challenge; most engagements combine several."
       />
       <Section labelledBy="solutions-list" className="border-t-0">
